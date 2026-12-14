@@ -75,12 +75,14 @@ short auto-reply (`_autoresponse`). If spam becomes a problem, FormSubmit's
 
 | What | Where it goes |
 |---|---|
-| Donation URL (Givebutter, Stripe, PayPal…) | `get-involved/index.html` |
 | Mailing list signup URL | `get-involved/index.html` |
 
-Both currently point to `mailto:info@beenabled.org` with "coming soon" wording
-as an interim measure, so the buttons are not dead links while no processor or
-list service is chosen. Once one is, point them at it and put the outbound-link
+The donation button is done: it links out to the Zeffy form "Donate to Be
+Enabled Advocacy Alliance".
+
+The mailing list currently points to `mailto:info@beenabled.org` with "coming
+soon" wording as an interim measure, so the button is not a dead link while no
+list service is chosen. Once one is, point it at it and put the outbound-link
 wording back rather than embedding the provider's form on the page.
 
 ## Resource Hub & Calendar (EnableMe)
