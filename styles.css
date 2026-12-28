@@ -1070,6 +1070,19 @@ legend { font-family: var(--font-head); font-weight: 700; padding-inline: var(--
 }
 .listing-card__meta { color: var(--text-muted); font-size: var(--step--1); }
 
+.hub-more { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); margin-block-start: var(--space-5); }
+.hub-more[hidden] { display: none; }
+.hub-past { margin-block-start: var(--space-6); }
+.hub-past > summary {
+  min-height: var(--target);
+  padding: var(--space-3) var(--space-4);
+  border: 2px solid var(--border-strong);
+  border-radius: var(--radius);
+  font-family: var(--font-head);
+  font-weight: 700;
+  cursor: pointer;
+}
+
 .hub-empty {
   padding: var(--space-5);
   background-color: var(--surface-raised);

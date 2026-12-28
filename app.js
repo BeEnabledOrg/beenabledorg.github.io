@@ -317,8 +317,8 @@
   /* ------------------------------------------------------------------ 4 --
      Resource Hub & Calendar (/resources/): filtering, topic browsing, and
      the List / Day / Month toggle. Every program is already a plain
-     <li class="listing-card" data-county="…" data-category="…" …> in the
-     page; this only shows, hides, and regroups that existing markup — it
+     <li class="listing-card" data-county="…" data-dates="…" …> in the
+     page; this only sorts, shows, hides, and regroups that existing markup — it
      never fetches or invents content of its own. */
   var hubList = document.getElementById("hubList");
 
@@ -326,7 +326,15 @@
     var hubEmpty = document.getElementById("hubEmpty");
     var hubCount = document.getElementById("hubCount");
     var hubCountTimer;
-    var allCards = Array.prototype.slice.call(hubList.querySelectorAll(".listing-card"));
+    var hubPast = document.getElementById("hubPast");
+    var hubPastList = document.getElementById("hubPastList");
+    var hubPastCount = document.getElementById("hubPastCount");
+    var hubMoreWrap = document.getElementById("hubMoreWrap");
+    var hubMoreText = document.getElementById("hubMoreText");
+    var hubMore = document.getElementById("hubMore");
+    var PAGE_SIZE = 20;
+    var shownLimit = PAGE_SIZE;
+    var allCards = Array.prototype.slice.call(document.querySelectorAll("#hubList .listing-card, #hubPastList .listing-card"));
 
     var hubFilters = { topic: "", county: "", agencyType: "", disabilityType: "", search: "" };
 
@@ -337,7 +345,7 @@
     function cardMatchesFilters(card) {
       var d = card.dataset;
       if (hubFilters.topic && splitList(d.category).indexOf(hubFilters.topic) === -1) return false;
-      if (hubFilters.county && d.county !== hubFilters.county) return false;
+      if (hubFilters.county && splitList(d.county).indexOf(hubFilters.county) === -1) return false;
       if (hubFilters.agencyType && d.agencyType !== hubFilters.agencyType) return false;
       if (hubFilters.disabilityType && d.disabilityType !== hubFilters.disabilityType) return false;
       if (hubFilters.search) {
@@ -349,10 +357,33 @@
 
     function pad(n) { return n < 10 ? "0" + n : String(n); }
     function isoOf(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
-    function parseIsoDate(s) {
-      var parts = s.split("-");
-      return new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+    function datesOf(card) { return (card.dataset.dates || "").split(" ").filter(Boolean); }
+
+    /* A listing is past once its last date is behind us. Repeating and
+       ongoing programs only end if they carry a data-until date. */
+    var todayIso = isoOf(new Date());
+    function isPast(card) {
+      var d = card.dataset;
+      if (d.until) return d.until < todayIso;
+      if (d.ongoing === "true" || d.recurring === "true") return false;
+      var dates = datesOf(card);
+      return dates.length > 0 && dates[dates.length - 1] < todayIso;
     }
+    function nextDate(card) {
+      return datesOf(card).filter(function (x) { return x >= todayIso; })[0] || "9999";
+    }
+    /* No known date left to show, but still running. */
+    function isUndated(card) { return !isPast(card) && nextDate(card) === "9999"; }
+
+    /* The page was sorted on the day it was built. Sort again for today:
+       soonest first, and anything that has passed since moves to Past events. */
+    var currentCards = allCards.filter(function (c) { return !isPast(c); }).sort(function (a, b) {
+      return nextDate(a) < nextDate(b) ? -1 : nextDate(a) > nextDate(b) ? 1 : 0;
+    });
+    var pastCards = allCards.filter(isPast);
+    currentCards.forEach(function (c) { hubList.appendChild(c); });
+    if (hubPastList) pastCards.forEach(function (c) { if (c.parentNode !== hubPastList) hubPastList.insertBefore(c, hubPastList.firstChild); });
+
     var LONG_DATE = { weekday: "long", year: "numeric", month: "long", day: "numeric" };
     var MONTH_YEAR = { month: "long", year: "numeric" };
 
@@ -361,6 +392,7 @@
        the same heading twice at once (SC 1.3.1). */
     function agendaCardHtml(card) {
       var clone = card.cloneNode(true);
+      clone.hidden = false;
       var heading = clone.querySelector("h3");
       if (heading) {
         var p = document.createElement("p");
@@ -376,11 +408,23 @@
 
     function renderList() {
       var visible = 0;
-      allCards.forEach(function (card) {
-        var show = cardMatchesFilters(card);
-        card.hidden = !show;
-        if (show) visible++;
+      currentCards.forEach(function (card) {
+        var match = cardMatchesFilters(card);
+        if (match) visible++;
+        card.hidden = !match || visible > shownLimit;
       });
+      var pastVisible = 0;
+      pastCards.forEach(function (card) {
+        card.hidden = !cardMatchesFilters(card);
+        if (!card.hidden) pastVisible++;
+      });
+      if (hubPast) hubPast.hidden = pastVisible === 0;
+      if (hubPastCount) hubPastCount.textContent = pastVisible;
+      if (hubMoreWrap) {
+        hubMoreWrap.hidden = visible <= shownLimit;
+        hubMoreText.textContent = "Showing " + Math.min(visible, shownLimit) + " of " + visible + ".";
+        hubMore.textContent = "Show " + Math.min(PAGE_SIZE, Math.max(visible - shownLimit, 0)) + " more programs";
+      }
       /* Sighted users watch the list change; this is the same news for a
          screen reader (SC 4.1.3). Silent until a filter is in play, so the
          page does not announce itself on load, and held back a moment so
@@ -388,14 +432,17 @@
       if (hubCount) {
         clearTimeout(hubCountTimer);
         hubCountTimer = setTimeout(function () {
-          hubCount.textContent = filtersActive() && allCards.length
-            ? "Showing " + visible + " of " + allCards.length + " programs."
+          hubCount.textContent = filtersActive() && currentCards.length
+            ? visible + " of " + currentCards.length + " programs match."
             : "";
         }, 400);
       }
       if (!hubEmpty) return;
       if (!allCards.length) {
         hubEmpty.innerHTML = 'No programs are listed here yet. <a href="/resources/submit/">Submit a program</a> to help us start filling this in.';
+        hubEmpty.hidden = false;
+      } else if (visible === 0 && pastVisible > 0) {
+        hubEmpty.innerHTML = 'Nothing coming up matches those filters. Look under Past events, just below, or <a href="/resources/submit/">tell us about a program we are missing</a>.';
         hubEmpty.hidden = false;
       } else if (visible === 0) {
         hubEmpty.innerHTML = 'Nothing matches those filters. <a href="/resources/submit/">Tell us about a program we are missing</a>, or try different filters.';
@@ -414,20 +461,19 @@
       dayLabel.textContent = new Intl.DateTimeFormat("en-US", LONG_DATE).format(currentDay);
       var iso = isoOf(currentDay);
       var onDay = allCards.filter(function (c) {
-        return cardMatchesFilters(c) && c.dataset.ongoing !== "true" && c.dataset.date === iso;
+        return cardMatchesFilters(c) && datesOf(c).indexOf(iso) !== -1;
       });
       var ongoing = allCards.filter(function (c) {
-        return cardMatchesFilters(c) && c.dataset.ongoing === "true";
+        return cardMatchesFilters(c) && isUndated(c);
       });
       dayAgenda.innerHTML =
         "<p><strong>That day</strong></p>" +
         (onDay.length
           ? '<ul class="listing-list">' + onDay.map(agendaCardHtml).join("") + "</ul>"
           : "<p>Nothing scheduled for this day.</p>") +
-        "<p><strong>Ongoing programs</strong></p>" +
         (ongoing.length
-          ? '<ul class="listing-list">' + ongoing.map(agendaCardHtml).join("") + "</ul>"
-          : "<p>No ongoing programs match your filters.</p>");
+          ? '<details class="hub-past"><summary>Programs without a set date (' + ongoing.length + ')</summary><ul class="listing-list">' + ongoing.map(agendaCardHtml).join("") + "</ul></details>"
+          : "");
     }
 
     var monthLabel = document.getElementById("hubMonthLabel");
@@ -439,17 +485,30 @@
       monthLabel.textContent = new Intl.DateTimeFormat("en-US", MONTH_YEAR).format(currentMonth);
       var y = currentMonth.getFullYear();
       var m = currentMonth.getMonth();
+      var ym = y + "-" + pad(m + 1);
+      function firstInMonth(c) {
+        return datesOf(c).filter(function (x) { return x.slice(0, 7) === ym; })[0];
+      }
       var inMonth = allCards.filter(function (c) {
-        if (!cardMatchesFilters(c) || c.dataset.ongoing === "true" || !c.dataset.date) return false;
-        var d = parseIsoDate(c.dataset.date);
-        return d.getFullYear() === y && d.getMonth() === m;
-      }).sort(function (a, b) { return a.dataset.date < b.dataset.date ? -1 : 1; });
+        return cardMatchesFilters(c) && firstInMonth(c);
+      }).sort(function (a, b) { return firstInMonth(a) < firstInMonth(b) ? -1 : 1; });
       monthAgenda.innerHTML = inMonth.length
         ? '<ul class="listing-list">' + inMonth.map(agendaCardHtml).join("") + "</ul>"
         : "<p>Nothing scheduled this month.</p>";
     }
 
-    function rerender() { renderList(); renderDay(); renderMonth(); }
+    function rerender() { shownLimit = PAGE_SIZE; renderList(); renderDay(); renderMonth(); }
+
+    /* Move focus to the first newly shown listing, so a keyboard or screen
+       reader user carries on from where they were, not from the button. */
+    if (hubMore) hubMore.addEventListener("click", function () {
+      var before = currentCards.filter(function (c) { return !c.hidden; }).length;
+      shownLimit += PAGE_SIZE;
+      renderList();
+      var first = currentCards.filter(function (c) { return !c.hidden; })[before];
+      var heading = first && first.querySelector("h3");
+      if (heading) { heading.setAttribute("tabindex", "-1"); heading.focus(); }
+    });
 
     var countySel = document.getElementById("hubCounty");
     var agencySel = document.getElementById("hubAgencyType");

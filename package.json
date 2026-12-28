@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "serve": "python3 -m http.server 8080",
+    "build:hub": "node tools/scaffold-pages.mjs --force --only=resources/",
     "sitemap": "node tools/sitemap.mjs",
     "check": "npm run check:contrast && npm run check:partials && npm run check:read && npm run check:links && npm run check:seo && npm run check:sitemap && npm run check:html",
     "check:contrast": "node tools/contrast.mjs",
