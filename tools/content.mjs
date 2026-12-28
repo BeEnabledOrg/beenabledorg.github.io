@@ -1099,7 +1099,7 @@ ${agencyOptionsRequired}
         <div class="in-short">
           <h2>In short</h2>
           <p>Use this form to tell us about a mistake on the Resource Hub.</p>
-          <p>Anyone can use it. You do not need to run the program.</p>
+          <p>Anyone can use it, not only the people who run a program.</p>
           <p>Our team checks each report before we change the listing.</p>
         </div>
 
@@ -1802,7 +1802,7 @@ ${glossaryBody}
           <h2>In short</h2>
           <p>Use this form to tell us about a program that is missing, or a
              listing that is wrong.</p>
-          <p>Anyone can use it. You do not need to run the program.</p>
+          <p>Anyone can use it, not only the people who run a program.</p>
           <p>Our team checks each report before we change the directory.</p>
         </div>
 
