@@ -10,7 +10,8 @@
  * which is what mechanically guarantees SC 3.2.3 Consistent Navigation and
  * SC 3.2.6 Consistent Help.
  *
- * Usage:  node tools/scaffold-pages.mjs [--force]
+ * Usage:  node tools/scaffold-pages.mjs [--force] [--only=resources/]
+ *         --only limits the run to files whose path starts with that prefix.
  */
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -19,6 +20,7 @@ import { PAGES, SITE } from "./content.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const force = process.argv.includes("--force");
+const only = (process.argv.find((a) => a.startsWith("--only=")) || "").slice(7);
 const read = (p) => readFileSync(join(ROOT, p), "utf8").trimEnd();
 
 const headerTpl = read("tools/partials/header.html");
@@ -191,6 +193,7 @@ ${managed("footer", footerTpl)}
 
 let written = 0;
 for (const page of PAGES) {
+  if (!page.file.startsWith(only)) continue;
   const out = join(ROOT, page.file);
   if (existsSync(out) && !force) {
     console.log(`skip (exists)  ${page.file}`);

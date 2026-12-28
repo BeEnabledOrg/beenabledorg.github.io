@@ -43,6 +43,10 @@ tools/                      Dev scripts. Never served — robots.txt disallows i
 **Page content** — edit the `.html` files directly. They are the source of
 truth. Content lives outside the `@partial` markers and is yours to change.
 
+**Resource Hub listings** — the exception to the rule above. Edit
+`tools/content-hub.mjs`, then run `npm run build:hub`. The pages under
+`resources/` are generated from it.
+
 **Navigation or footer** — these are duplicated into every page on purpose (a
 JavaScript-injected nav would break the no-JS baseline and SEO). Do not
 hand-edit inside the `<!-- @partial:… -->` markers. Instead:
