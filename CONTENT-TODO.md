@@ -147,6 +147,17 @@ has its own confirmed source, and upgraded Colorado's Jefferson County
 chapter from unconfirmed to confirmed. Check back for updates before
 treating the directory as fully final.
 
+December 2026 update: Illinois (Public Act 104-0492, starts January 1, 2027)
+and Pennsylvania (State Police statewide program, October 16, 2026) changed
+status; Louisiana's entry was corrected to match the enacted Act 816;
+Florida's pickup steps, Texas House Bill 765, and the federal bill status
+were updated; and seven local programs were added (Gurnee and Elgin, IL;
+Pennsylvania Capitol Police; Miami County, Huron County, and Miami Township,
+OH; Sacramento, CA). These came from official sources and news coverage and
+have not been phone-confirmed yet. The same changes are in BEAA's Blue
+Envelope Directory source file in Drive, which should stay in step with
+this page.
+
 The Ohio entry's `summary` field now also notes that the Ohio State Highway
 Patrol (part of the Ohio Department of Public Safety) joined the existing
 county-board-coordinated statewide program in 2025 — it is the same
