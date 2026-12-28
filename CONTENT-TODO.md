@@ -49,7 +49,7 @@ whether the homepage hero and Blue Envelope's `cover__brand` want a mark too.
 Real contact email confirmed: `info@beenabled.org`, used on `contact/index.html`.
 No phone or mailing address on the contact page — deliberate, not a gap to fill.
 
-All four forms (contact, Resource Hub submission, Resource Hub corrections, Blue Envelope waitlist)
+All five forms (contact, Resource Hub submission, Resource Hub corrections, Blue Envelope waitlist, Blue Envelope corrections and new programs)
 post to FormSubmit (`https://formsubmit.co/info@beenabled.org`), which
 forwards each submission as an email to `info@beenabled.org` and then sends
 the visitor to a confirmation page on this site (`/contact/sent/`,

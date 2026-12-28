@@ -629,6 +629,17 @@ export const blueEnvelopePage = {
 ${legendList}
         </ul>
 
+        <div class="callout" role="note">
+          <div>
+            <p><strong>Know a program we are missing, or see something wrong?</strong>
+               Tell us, and we will check it and update the directory. You do
+               not need to run the program.</p>
+            <p class="btn-row">
+              <a class="btn btn--secondary" href="/blue-envelope/correct/">Correct or add a Blue Envelope program</a>
+            </p>
+          </div>
+        </div>
+
         <div class="field" style="margin-block-start: var(--space-6);">
           <label for="be-search">Search by state, city, county, or agency</label>
           <input type="search" id="be-search" autocomplete="off">
