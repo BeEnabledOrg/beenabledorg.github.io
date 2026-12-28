@@ -471,10 +471,9 @@
         (onDay.length
           ? '<ul class="listing-list">' + onDay.map(agendaCardHtml).join("") + "</ul>"
           : "<p>Nothing scheduled for this day.</p>") +
-        "<p><strong>Ongoing programs</strong></p>" +
         (ongoing.length
-          ? '<ul class="listing-list">' + ongoing.map(agendaCardHtml).join("") + "</ul>"
-          : "<p>No ongoing programs match your filters.</p>");
+          ? '<details class="hub-past"><summary>Programs without a set date (' + ongoing.length + ')</summary><ul class="listing-list">' + ongoing.map(agendaCardHtml).join("") + "</ul></details>"
+          : "");
     }
 
     var monthLabel = document.getElementById("hubMonthLabel");

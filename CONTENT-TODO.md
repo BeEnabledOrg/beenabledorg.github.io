@@ -109,8 +109,9 @@ itself after its last date. Leave it in the array.
 
 **What goes on the Hub.** Only rows with a date or pattern that a current page
 states. Rows were held back when the year was not printed, the page looked old
-or had no date on it, the pattern named no day, or the note said to confirm
-first. The held rows and reasons are in the pull request for the December 2026
+or had no date on it, or the note said to confirm first. A program on a
+current page that only says "weekly" or "monthly" is listed that way, as
+`ongoing`, with no invented dates. The held rows and reasons are in the pull request for the December 2026
 update, and all of them are still in the spreadsheet.
 
 Still to do:
