@@ -49,11 +49,11 @@ whether the homepage hero and Blue Envelope's `cover__brand` want a mark too.
 Real contact email confirmed: `info@beenabled.org`, used on `contact/index.html`.
 No phone or mailing address on the contact page — deliberate, not a gap to fill.
 
-All three forms (contact, Resource Hub submission, Blue Envelope waitlist)
+All four forms (contact, Resource Hub submission, Resource Hub corrections, Blue Envelope waitlist)
 post to FormSubmit (`https://formsubmit.co/info@beenabled.org`), which
 forwards each submission as an email to `info@beenabled.org` and then sends
 the visitor to a confirmation page on this site (`/contact/sent/`,
-`/resources/submit/sent/`, `/blue-envelope/joined/`). Plain `POST`, nothing
+`/resources/submit/sent/`, `/resources/correct/sent/`, `/blue-envelope/joined/`). Plain `POST`, nothing
 embedded: that is the only shape a third-party form service can take inside
 the AAA claim, so do not swap in a provider's widget or script.
 

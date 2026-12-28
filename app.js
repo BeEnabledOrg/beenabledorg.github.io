@@ -147,8 +147,8 @@
      Every field this checks is discovered from the markup — a required input,
      select, or textarea inside a .field, or an input[type=email] — rather
      than a fixed list of ids, so the same code covers every form on the site
-     that opts in with [data-confirm-before-send]: currently the contact form
-     and the "submit a program" form.                                      */
+     that opts in with [data-confirm-before-send]: currently the contact form,
+     the "submit a program" form, and the corrections form.                */
   function escapeHtml(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
@@ -164,6 +164,13 @@
        JavaScript. Once this code is running, the inline messages below do
        that job with better wording, so the native bubbles are switched off. */
     form.setAttribute("novalidate", "");
+
+    /* A listing's own "Did we get it wrong?" link carries the listing's name
+       in the address, so nobody has to retype it. Set as plain text only. */
+    Array.prototype.forEach.call(form.querySelectorAll("[data-prefill]"), function (input) {
+      var given = new URLSearchParams(window.location.search).get(input.getAttribute("data-prefill"));
+      if (given && !input.value) input.value = given.slice(0, 200);
+    });
 
     function rulesFor() {
       var rules = [];

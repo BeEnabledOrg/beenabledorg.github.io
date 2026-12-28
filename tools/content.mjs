@@ -173,6 +173,31 @@ const placeText = (counties) => {
   return bits.join(", ");
 };
 
+/* The three Hub pages, shown as tabs at the top of each. Plain links, so they
+   work without JavaScript. */
+const HUB_TABS = [
+  ["/resources/", "Find a program"],
+  ["/resources/submit/", "Submit a program"],
+  ["/resources/correct/", "Did we get it wrong?"],
+];
+const hubTabs = (current) => `<section class="hub-tabs-wrap">
+      <nav class="wrap wrap--narrow" aria-label="Resource Hub">
+        <ul class="hub-tabs">
+${HUB_TABS.map(([url, name]) => `          <li><a href="${url}"${url === current ? ' aria-current="page"' : ""}>${name}</a></li>`).join("\n")}
+        </ul>
+      </nav>
+    </section>`;
+
+/* What the "What is wrong?" boxes on the corrections form offer. */
+const CORRECTION_KINDS = [
+  "Date or time", "Place or address", "Cost", "Phone, email, or link",
+  "Who it is for", "Accessibility details", "The words we used",
+  "It ended or was canceled", "Something else",
+];
+const correctionCheckboxes = CORRECTION_KINDS.map(
+  (c) => `            <label><input type="checkbox" name="whatIsWrong[]" value="${c}"> ${c}</label>`
+).join("\n");
+
 const listingCardHtml = (l) => {
   const tags = l.category.map((c) => `              <span class="tag">${esc(c)}</span>`).join("\n");
   const attrs = [
@@ -199,6 +224,7 @@ ${tags}
             <p class="listing-card__meta">${metaBits.map(esc).join(" \u00b7 ")}</p>
             <p><strong>Organizer:</strong> ${esc(l.agencyName)}</p>
 ${l.accessibility ? `            <p><strong>Accessibility:</strong> ${esc(l.accessibility)}</p>\n` : ""}            <p><a href="${esc(l.sourceHref)}">${esc(l.sourceText)}</a></p>
+            <p><a href="/resources/correct/?listing=${encodeURIComponent(l.title).replace(/'/g, "%27")}">Did we get it wrong?<span class="visually-hidden"> Fix: ${esc(l.title)}</span></a></p>
           </li>`;
 };
 
@@ -731,6 +757,7 @@ PAGES.push(
     trail: [],
     body: `
     <div class="hub">
+    ${hubTabs("/resources/")}
     <section class="section">
       <div class="wrap wrap--narrow stack">
         <h1>Resource Hub &amp; Calendar</h1>
@@ -777,6 +804,9 @@ PAGES.push(
            should be here?
            <a href="/resources/submit/">Submit a program</a>, whether or not
            you run it yourself.</p>
+        <p>Did we get something wrong?
+           <a href="/resources/correct/">Tell us what to fix</a>. Each listing
+           also has a link that fills in its name for you.</p>
       </div>
     </section>
 
@@ -892,6 +922,7 @@ ${CTA}`,
     trail: [{ name: "Resource Hub and Calendar", url: "/resources/" }],
     body: `
     <div class="hub">
+    ${hubTabs("/resources/submit/")}
     <section class="section">
       <div class="wrap wrap--narrow stack">
         <h1>Submit a program</h1>
@@ -1037,6 +1068,99 @@ ${agencyOptionsRequired}
 
           <p class="btn-row" style="margin-block-start: var(--space-6)">
             <button type="submit" class="btn btn--primary">Send this submission</button>
+          </p>
+
+          <div class="form-status" role="status" data-form-status></div>
+        </form>
+      </div>
+    </section>
+    </div>`,
+  },
+
+  /* ---------------------------------------------------- Fix a listing -- */
+  {
+    file: "resources/correct/index.html",
+    url: "/resources/correct/",
+    title: "Did We Get It Wrong? | Be Enabled Advocacy Alliance",
+    description:
+      "Tell us about a mistake in the Ohio Resource Hub and Calendar, such as a wrong date, place, or link, so our team can check it and fix it.",
+    h1: "Did we get it wrong?",
+    crumb: "Did we get it wrong?",
+    trail: [{ name: "Resource Hub and Calendar", url: "/resources/" }],
+    body: `
+    <div class="hub">
+    ${hubTabs("/resources/correct/")}
+    <section class="section">
+      <div class="wrap wrap--narrow stack">
+        <h1>Did we get it wrong?</h1>
+        <p class="lede">Tell us, and we will fix it. Dates change, programs
+           end, and we make mistakes.</p>
+
+        <div class="in-short">
+          <h2>In short</h2>
+          <p>Use this form to tell us about a mistake on the Resource Hub.</p>
+          <p>Anyone can use it. You do not need to run the program.</p>
+          <p>Our team checks each report before we change the listing.</p>
+        </div>
+
+        <p>Rather send an email? Write to
+           <a href="mailto:info@beenabled.org">info@beenabled.org</a>. Is a
+           program missing? <a href="/resources/submit/">Submit a program</a>
+           instead.</p>
+      </div>
+    </section>
+
+    <section class="section section--tint">
+      <div class="wrap wrap--narrow stack">
+        <h2>Tell us what to fix</h2>
+
+        <!-- Same review-and-confirm step and same FormSubmit setup as the
+             submission form. See the notes there and in CONTENT-TODO.md.
+             app.js fills in the listing name when someone arrives from a
+             listing's own "Did we get it wrong?" link. -->
+        <form class="contact-form" id="fx" method="post" action="https://formsubmit.co/info@beenabled.org" data-confirm-before-send>
+          <input type="hidden" name="_subject" value="Resource Hub correction">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_next" value="https://beenabled.org/resources/correct/sent/">
+          <input type="hidden" name="_captcha" value="false">
+          <label hidden>Leave this box empty <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label>
+
+          <div class="field">
+            <label for="fx-listing">Which listing? <span class="field__req">(required)</span></label>
+            <p class="field__hint" id="fx-listing-hint">The name of the program or event. Close is fine.</p>
+            <input type="text" id="fx-listing" name="listing" required data-prefill="listing" data-required-message="Please tell us which listing has the mistake." aria-describedby="fx-listing-hint">
+            <p class="field__error" id="fx-listing-error"></p>
+          </div>
+
+          <fieldset>
+            <legend>What is wrong? <span class="field__req">(choose any that apply)</span></legend>
+            <div class="radio-row">
+${correctionCheckboxes}
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label for="fx-details">What should we fix? <span class="field__req">(required)</span></label>
+            <p class="field__hint" id="fx-details-hint">Tell us what it should say, if you know. A few words is enough.</p>
+            <textarea id="fx-details" name="details" required data-required-message="Please tell us what to fix." aria-describedby="fx-details-hint"></textarea>
+            <p class="field__error" id="fx-details-error"></p>
+          </div>
+
+          <div class="field">
+            <label for="fx-source">Where can we check this? <span class="field__req">(optional)</span></label>
+            <p class="field__hint" id="fx-source-hint">A website, a phone number, or "I run this program."</p>
+            <input type="text" id="fx-source" name="whereToCheck" aria-describedby="fx-source-hint">
+          </div>
+
+          <div class="field">
+            <label for="fx-email">Your email address <span class="field__req">(optional)</span></label>
+            <p class="field__hint" id="fx-email-hint">Only if we may write to you with a question.</p>
+            <input type="email" id="fx-email" name="email" autocomplete="email" aria-describedby="fx-email-hint">
+            <p class="field__error" id="fx-email-error"></p>
+          </div>
+
+          <p class="btn-row" style="margin-block-start: var(--space-6)">
+            <button type="submit" class="btn btn--primary">Send this correction</button>
           </p>
 
           <div class="form-status" role="status" data-form-status></div>
@@ -1505,6 +1629,7 @@ ${glossaryBody}
           <li><a href="/blue-envelope/">The Blue Envelope Project</a></li>
           <li><a href="/resources/">Resource Hub &amp; Calendar</a></li>
           <li><a href="/resources/submit/">Submit a program to the Resource Hub</a></li>
+          <li><a href="/resources/correct/">Tell us about a mistake on the Resource Hub</a></li>
         </ul>
 
         <h2>Help and site information</h2>
@@ -1582,6 +1707,41 @@ ${glossaryBody}
         <p class="btn-row">
           <a class="btn btn--primary" href="/resources/">Go to the Resource Hub and Calendar</a>
           <a class="btn btn--secondary" href="/resources/submit/">Submit another program</a>
+        </p>
+      </div>
+    </section>
+    </div>`,
+  },
+  {
+    file: "resources/correct/sent/index.html",
+    url: "/resources/correct/sent/",
+    title: "Correction received | Be Enabled Advocacy Alliance",
+    description:
+      "Your correction has reached the Resource Hub and Calendar team. A person checks each report before we change a listing.",
+    h1: "We have your correction",
+    crumb: "Correction received",
+    trail: [
+      { name: "Resource Hub and Calendar", url: "/resources/" },
+      { name: "Did we get it wrong?", url: "/resources/correct/" },
+    ],
+    noindex: true,
+    body: `
+    <div class="hub">
+    <section class="section">
+      <div class="wrap wrap--narrow stack">
+        <h1>We have your correction</h1>
+        <p class="lede">Thank you. You helped the next person who looks.</p>
+
+        <h2>What happens next</h2>
+        <p>A person on our team reads your note. We check it with the
+           program's own website, or with the people who run it. Then we fix
+           the listing.</p>
+        <p>If we have a question and you gave us your email address, we will
+           write to you.</p>
+
+        <p class="btn-row">
+          <a class="btn btn--primary" href="/resources/">Go to the Resource Hub and Calendar</a>
+          <a class="btn btn--secondary" href="/resources/correct/">Report another mistake</a>
         </p>
       </div>
     </section>
