@@ -98,10 +98,11 @@ npm run check
 ```
 
 The first 45 listings came from Jen's Content Source Inventory v24 (September
-2026). The December 2026 update came from `beaa-calendar-update-list-v8.xlsx`,
-in the "beenabled.org calendar" folder in BEAA's Google Drive. That folder also
-holds the list of sources a daily check reads. Every listing links to the
-page it was read from.
+2026). The December 2026 update came from `beaa-calendar-update-list-v8.xlsx`.
+From v25 on, that inventory holds everything in one file: new events, repeating
+programs, sources, and a "Hub status" for each row. Use the newest version in
+the "beenabled.org calendar" folder in BEAA's Google Drive. Every listing links
+to the page it was read from.
 
 **Past events are archived, never removed.** An event moves to "Past events" by
 itself after its last date. Leave it in the array.
