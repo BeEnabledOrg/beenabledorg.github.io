@@ -57,11 +57,11 @@ the visitor to a confirmation page on this site (`/contact/sent/`,
 embedded: that is the only shape a third-party form service can take inside
 the AAA claim, so do not swap in a provider's widget or script.
 
-**One step still needed before launch:**
+FormSubmit is active: a waitlist sign-up reached `info@beenabled.org` on
+December 10, 2026.
 
 | What | How |
 |---|---|
-| Activate the address with FormSubmit | Send one real submission from any of the forms on the live site. FormSubmit emails `info@beenabled.org` an activation link. Nothing is delivered until it is clicked. Do this from the live domain, not localhost. |
 | Optional: hide the address | After activation, FormSubmit offers a random-string alias to use in place of the email in each form's `action`. The address is already public on the contact page, so this is tidiness, not privacy. |
 
 Things to know about the setup: reCAPTCHA is turned off (`_captcha`), because
@@ -121,7 +121,6 @@ Still to do:
 | Listings for counties with none yet | `tools/content-hub.mjs` |
 | Confirm the held rows with their organizers | then `tools/content-hub.mjs` |
 | Dates after March 27, 2027 for repeating programs | `dates` in `tools/content-hub.mjs` |
-| Activate FormSubmit (see the Contact section above) | the submission form posts there already |
 
 The date shapes a listing can have are explained at the top of
 `tools/content-hub.mjs`.
