@@ -1006,6 +1006,29 @@ legend { font-family: var(--font-head); font-weight: 700; padding-inline: var(--
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
 }
 
+.contact-form .field + fieldset, .contact-form fieldset + .field { margin-block-start: var(--space-6); }
+
+/* Tabs across the three Hub pages. Links, not ARIA tabs: each is a real page. */
+.hub-tabs-wrap { padding-block-start: var(--space-5); }
+.hub-tabs { display: flex; flex-wrap: wrap; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+.hub-tabs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target);
+  padding-inline: var(--space-5);
+  border: 2px solid var(--border-strong);
+  border-radius: var(--radius);
+  background-color: var(--surface);
+  color: var(--text);
+  font-family: var(--font-head);
+  font-weight: 700;
+}
+.hub-tabs a[aria-current="page"] {
+  background-color: var(--brand);
+  color: var(--brand-contrast);
+  border-color: var(--brand);
+}
+
 .chip-group, .view-toggle { display: flex; flex-wrap: wrap; gap: var(--space-3); }
 
 .chip, .view-toggle button {

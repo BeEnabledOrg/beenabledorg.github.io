@@ -107,7 +107,7 @@ for (const file of files) {
 
   /* -- Internal links resolve, fragments included ------------------------ */
   for (const m of mainOf(html).matchAll(/href=["'](\/[^"'#]*(?:#[^"']*)?|#[^"']+)["']/g)) {
-    const href = m[1];
+    const href = m[1].replace(/\?[^#]*/, "");   // ?listing=... does not change which page this is
     if (href === "#") continue;   // deliberate TODO placeholder
 
     const [path, frag] = href.split("#");
