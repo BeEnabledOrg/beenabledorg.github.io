@@ -148,7 +148,7 @@
      select, or textarea inside a .field, or an input[type=email] — rather
      than a fixed list of ids, so the same code covers every form on the site
      that opts in with [data-confirm-before-send]: currently the contact form,
-     the "submit a program" form, and the corrections form.                */
+     the "submit a program" form, the corrections form, and the Blue Envelope form.               */
   function escapeHtml(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];

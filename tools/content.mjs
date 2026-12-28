@@ -1627,6 +1627,7 @@ ${glossaryBody}
         <h2>Projects</h2>
         <ul class="tick-list tick-list--nav">
           <li><a href="/blue-envelope/">The Blue Envelope Project</a></li>
+          <li><a href="/blue-envelope/correct/">Correct or add a Blue Envelope program</a></li>
           <li><a href="/resources/">Resource Hub &amp; Calendar</a></li>
           <li><a href="/resources/submit/">Submit a program to the Resource Hub</a></li>
           <li><a href="/resources/correct/">Tell us about a mistake on the Resource Hub</a></li>
@@ -1773,6 +1774,131 @@ ${glossaryBody}
         <p class="btn-row">
           <a class="btn btn--primary" href="/blue-envelope/">Go back to the Blue Envelope Project</a>
           <a class="btn btn--secondary" href="/blue-envelope/#directory">Find a program in another state</a>
+        </p>
+      </div>
+    </section>
+    </div>`,
+  },
+
+  /* ---------------------------------- Correct or add a Blue Envelope program -- */
+  {
+    file: "blue-envelope/correct/index.html",
+    url: "/blue-envelope/correct/",
+    title: "Correct or Add a Program | Be Enabled Advocacy Alliance",
+    description:
+      "Tell us about a Blue Envelope program that is missing from our directory, or about a mistake in a listing, so our team can check it and update it.",
+    h1: "Correct or add a Blue Envelope program",
+    crumb: "Correct or add a program",
+    trail: [{ name: "Blue Envelope Project", url: "/blue-envelope/" }],
+    body: `
+    <div class="blue-envelope">
+    <section class="section">
+      <div class="wrap wrap--narrow stack">
+        <h1>Correct or add a Blue Envelope program</h1>
+        <p class="lede">Tell us, and we will check it. Programs start, change,
+           and end, and we make mistakes.</p>
+
+        <div class="in-short">
+          <h2>In short</h2>
+          <p>Use this form to tell us about a program that is missing, or a
+             listing that is wrong.</p>
+          <p>Anyone can use it. You do not need to run the program.</p>
+          <p>Our team checks each report before we change the directory.</p>
+        </div>
+
+        <p>Rather send an email? Write to
+           <a href="mailto:info@beenabled.org">info@beenabled.org</a>.</p>
+      </div>
+    </section>
+
+    <section class="section section--tint">
+      <div class="wrap wrap--narrow stack">
+        <h2>Tell us about the program</h2>
+
+        <!-- Same review-and-confirm step and same FormSubmit setup as the
+             Resource Hub forms. See CONTENT-TODO.md. -->
+        <form class="contact-form" id="bx" method="post" action="https://formsubmit.co/info@beenabled.org" data-confirm-before-send>
+          <input type="hidden" name="_subject" value="Blue Envelope directory correction or new program">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_next" value="https://beenabled.org/blue-envelope/correct/sent/">
+          <input type="hidden" name="_captcha" value="false">
+          <label hidden>Leave this box empty <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label>
+
+          <div class="field">
+            <label for="bx-request">What would you like to do?</label>
+            <select id="bx-request" name="request">
+              <option value="Add a program that is missing">Add a program that is missing</option>
+              <option value="Correct a listing">Correct a listing</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="bx-program">Which program? <span class="field__req">(required)</span></label>
+            <p class="field__hint" id="bx-program-hint">The city, county, or agency that runs it, and the state. Close is fine.</p>
+            <input type="text" id="bx-program" name="program" required data-prefill="program" data-required-message="Please tell us which program." aria-describedby="bx-program-hint">
+            <p class="field__error" id="bx-program-error"></p>
+          </div>
+
+          <div class="field">
+            <label for="bx-details">What should we add or fix? <span class="field__req">(required)</span></label>
+            <p class="field__hint" id="bx-details-hint">For example, where to get an envelope, who it is for, or what is wrong. A few words is enough.</p>
+            <textarea id="bx-details" name="details" required data-required-message="Please tell us what to add or fix." aria-describedby="bx-details-hint"></textarea>
+            <p class="field__error" id="bx-details-error"></p>
+          </div>
+
+          <div class="field">
+            <label for="bx-source">Where can we check this? <span class="field__req">(optional)</span></label>
+            <p class="field__hint" id="bx-source-hint">A website, a phone number, or "I run this program."</p>
+            <input type="text" id="bx-source" name="whereToCheck" aria-describedby="bx-source-hint">
+          </div>
+
+          <div class="field">
+            <label for="bx-email">Your email address <span class="field__req">(optional)</span></label>
+            <p class="field__hint" id="bx-email-hint">Only if we may write to you with a question.</p>
+            <input type="email" id="bx-email" name="email" autocomplete="email" aria-describedby="bx-email-hint">
+            <p class="field__error" id="bx-email-error"></p>
+          </div>
+
+          <p class="btn-row" style="margin-block-start: var(--space-6)">
+            <button type="submit" class="btn btn--primary">Send to our team</button>
+          </p>
+
+          <div class="form-status" role="status" data-form-status></div>
+        </form>
+      </div>
+    </section>
+    </div>`,
+  },
+  {
+    file: "blue-envelope/correct/sent/index.html",
+    url: "/blue-envelope/correct/sent/",
+    title: "Thank You for Your Note | Be Enabled Advocacy Alliance",
+    description:
+      "Your note about a Blue Envelope program has reached our team. A person checks each report before we change the directory.",
+    h1: "We have your note",
+    crumb: "Note received",
+    trail: [
+      { name: "Blue Envelope Project", url: "/blue-envelope/" },
+      { name: "Correct or add a program", url: "/blue-envelope/correct/" },
+    ],
+    noindex: true,
+    body: `
+    <div class="blue-envelope">
+    <section class="section">
+      <div class="wrap wrap--narrow stack">
+        <h1>We have your note</h1>
+        <p class="lede">Thank you. You helped the next person who looks.</p>
+
+        <h2>What happens next</h2>
+        <p>A person on our team reads your note. We check it with the
+           program's own website, or with the people who run it. Then we
+           update the directory.</p>
+        <p>If we have a question and you gave us your email address, we will
+           write to you.</p>
+
+        <p class="btn-row">
+          <a class="btn btn--primary" href="/blue-envelope/#directory">Go back to the directory</a>
+          <a class="btn btn--secondary" href="/blue-envelope/correct/">Tell us about another program</a>
         </p>
       </div>
     </section>

@@ -89,6 +89,7 @@ const STATES = [
       { where: "Riverside County (12 sheriff's stations)", sponsor: "Riverside County Sheriff's Department, with the Autism Society Inland Empire and the Inland Regional Center", launched: "2025–2026", populations: "Autism, intellectual and developmental disabilities, deaf or hard-of-hearing drivers", contact: "Sheriff's stations in Cabazon, Colorado River, Hemet, Jurupa Valley, Lake Elsinore, Lake Matthews, Moreno Valley, Palm Desert, Perris, San Jacinto, Temecula, and Thermal", confirmed: true, sourceText: "ieautism.org" },
       { where: "San Bernardino County", sponsor: "San Bernardino County Sheriff's Department and city police departments, with the Autism Society Inland Empire and the Inland Regional Center", launched: "2025–2026", populations: "Autism, intellectual and developmental disabilities, deaf or hard-of-hearing drivers", contact: "Barstow, Chino, Fontana, Ontario, Redlands, San Bernardino, and Upland police departments, and San Bernardino County Sheriff's stations", confirmed: true, sourceText: "ieautism.org" },
       { where: "Menifee and the city of Riverside", sponsor: "Menifee Police Department, Riverside Police Department, with the Autism Society Inland Empire and the Inland Regional Center", launched: "2025–2026", populations: "Autism, intellectual and developmental disabilities", contact: "City police department — confirm before visiting", confirmed: true, sourceText: "ieautism.org" },
+      { where: "Sacramento", sponsor: "Sacramento Police Department", launched: "November 1, 2026", populations: "People with disabilities or other conditions that may need extra communication support. Free, no sign-up needed.", contact: "Sacramento Police Department headquarters. For the Richards Boulevard building, call the community service representative to set up a pickup.", confirmed: false, sourceText: "cbsnews.com/sacramento" },
     ] },
   { name: "Colorado", abbr: "CO", status: "local",
     summary: "No statewide law. Boulder was the first Colorado city to run a program, and it has since spread to Boulder County, Lafayette, Denver, Aurora, and other jurisdictions.",
@@ -117,21 +118,27 @@ const STATES = [
     legalBasis: "Senate Bill 418, signed into law as Chapter 2026-147.",
     launched: "Signed June 16, 2026; effective July 1, 2026.",
     populations: "Autism spectrum disorder",
-    howToGet: "Through the Department of Highway Safety and Motor Vehicles, once the program is operational. Specific pickup locations were not yet published as of this research." },
+    howToGet: "Starting January 1, 2027, ask for a blue envelope, a blue card, or both at the Department of Highway Safety and Motor Vehicles or at a county tax collector's office. The card can be digital or wallet-sized." },
   { name: "Georgia", abbr: "GA", status: "none",
     summary: "No Blue Envelope or similar program has been identified in Georgia." },
   { name: "Hawaii", abbr: "HI", status: "none",
     summary: "No Blue Envelope or similar program has been identified in Hawaii." },
   { name: "Idaho", abbr: "ID", status: "none",
     summary: "No Blue Envelope or similar program has been identified in Idaho." },
-  { name: "Illinois", abbr: "IL", status: "local",
-    summary: "Cook County Sheriff's Office and Aurora Police Department both run programs, along with the Autism Hero Project's partner sites and other municipalities. The Illinois Secretary of State has announced plans to expand the program statewide through DMVs and police departments starting January 1, 2027; as of this research it was still running only in the municipalities listed below.",
+  { name: "Illinois", abbr: "IL", status: "law",
+    summary: "Illinois passed a law that creates a statewide Blue Envelope Program run by the Secretary of State. It starts January 1, 2027. Local programs, like those in Cook County and Aurora and at the Autism Hero Project's partner sites, keep running too.",
+    legalBasis: "House Bill 4472, now Public Act 104-0492.",
+    launched: "Takes effect January 1, 2027.",
+    populations: "People diagnosed with autism. Taking part is your choice, and the law says the information can't go into any database.",
+    howToGet: "Free at Driver Services facilities and the Illinois State Library. The Secretary of State can also send envelopes to police, fire departments, and libraries that ask.",
     chapters: [
       { where: "Cook County", sponsor: "Cook County Sheriff's Office", launched: "2026", populations: "Autism and other communication differences", contact: "Cook County courthouses and county locations", confirmed: true, sourceText: "cbsnews.com/chicago" },
       { where: "Aurora", sponsor: "Aurora Police Department", launched: "Around May 2026", populations: "Autism", contact: "Aurora Police Department", confirmed: true, sourceText: "cbsnews.com/chicago" },
       { where: "Bartlett, Harper College, and Park Ridge", sponsor: "Autism Hero Project, with local police departments", launched: "2024–2026", populations: "Autism spectrum disorder and other communication differences", contact: "Local police department, or campus police department", confirmed: true, sourceText: "dailyherald.com" },
       { where: "Naperville", sponsor: "Naperville Police Department Social Services Unit", launched: "Around September 2025", populations: "Autism spectrum, open to anyone who lives, works, or spends considerable time in Naperville", contact: "NPDSocialServices@naperville.il.us, (630) 420-6666, or the Naperville PD (1350 Aurora Ave)", confirmed: true, sourceText: "naperville.il.us" },
       { where: "Glenview", sponsor: "Glenview Police Department, through the Autism Hero Project", launched: "Around April 2026", populations: "Autism spectrum, open to anyone who lives, works, or spends considerable time in Glenview", contact: "Glenview PD, 2500 East Lake Ave; Sgt. Carly Gaba, cgaba@glenview.il.us, (847) 901-6198", confirmed: true, sourceText: "glenview.il.us" },
+      { where: "Gurnee", sponsor: "Gurnee Police Department, with the Autism Hero Project", launched: "Not stated in the source", populations: "Autistic people who live, work, or spend time in Gurnee. No sign-up or proof is needed.", contact: "Gurnee Police Department, 100 N. O'Plaine Rd, (847) 599-7000 (ask for the police social worker). Also at Gurnee Park District sites, Warren-Newport Public Library, Warren Township Center, and local school district offices.", confirmed: true, sourceText: "gurnee.il.us" },
+      { where: "Elgin", sponsor: "Elgin Police Department, with the Autism Hero Project", launched: "Around April 2025", populations: "Autism", contact: "Elgin Police Department", confirmed: false, sourceText: "fox32chicago.com" },
     ] },
   { name: "Indiana", abbr: "IN", status: "local",
     summary: "Porter County's program, in Portage Township, started in 2020 and expanded into an Indiana Bureau of Motor Vehicles pilot in 2025. Bloomington and Indianapolis (Marion County) run their own programs too.",
@@ -153,11 +160,11 @@ const STATES = [
       { where: "Highland Heights and Alexandria (first in Kentucky)", sponsor: "Highland Heights Police Department and Alexandria Police Department", launched: "April 2026", populations: "Dementia, traumatic brain injury, autism", contact: "A participating police department — sticker and envelope provided", confirmed: true, sourceText: "local12.com" },
     ] },
   { name: "Louisiana", abbr: "LA", status: "law",
-    summary: "Louisiana's law gives drivers a free green envelope (for a mental, physical, or developmental disability) or blue envelope (for autism) to hold their license and registration during a stop. Louisiana also has a separate Developmental Disability Disclosure Card program.",
+    summary: "Louisiana's law lets the Office of Motor Vehicles make special envelopes for drivers with a mental, physical, or developmental disability or autism. The law allows the envelopes but does not require the state to make them. Louisiana also has a separate Developmental Disability Disclosure Card program.",
     legalBasis: "House Bill 590, signed into law as Act 816.",
     launched: "Signed June 8, 2026; effective August 1, 2026.",
-    populations: "Green: mental, physical, or developmental disabilities. Blue: autism.",
-    howToGet: "Free, no medical documentation required. The pickup process had not been detailed in coverage as of this research." },
+    populations: "Drivers with a mental, physical, or developmental disability or autism, or their parents or guardians. They give the same proof the state already asks for its disability decals.",
+    howToGet: "Not published yet. As of December 2026, the Office of Motor Vehicles had not announced envelopes." },
   { name: "Maine", abbr: "ME", status: "local",
     summary: "The Down Syndrome Advocacy Project of Maine sponsors the program at more than 30 agencies, including the Maine State Police, without a state law behind it. Maine uses the broadest population description of any program: Down syndrome, autism, dementia, anxiety, PTSD, and brain injury.",
     chapters: [
@@ -274,6 +281,9 @@ const STATES = [
       { where: "Richland County / Mansfield", sponsor: "Mansfield Police Department, with the Northeast Ohio Autism Association", launched: "2025–2026", populations: "Autism", contact: "Any Richland County law enforcement agency, or driver-education sites", confirmed: true, sourceText: "fox8.com" },
       { where: "Franklin, Lakewood, Beavercreek, Springboro, Vandalia, and Tipp City", sponsor: "Local police departments", launched: "2025", populations: "Autism, dementia, anxiety", contact: "Nearest police department, free", confirmed: false, sourceText: "acils.com" },
       { where: "Solon", sponsor: "Solon Police Department, with the Solon Fire Department and Solon Senior Center — an independent program, not distributed through the county Board of Developmental Disabilities", launched: "April 13, 2026", populations: "Disabilities or communication barriers affecting interactions with police, fire, or EMS", contact: "Solon Police Department, Solon Fire Department, Solon Senior Center, or City Hall", confirmed: true, sourceText: "solonohio.gov" },
+      { where: "Miami County", sponsor: "Miami County Sheriff's Office, with the Miami County Board of Developmental Disabilities", launched: "May 2025", populations: "Drivers with medical needs", contact: "Miami County Sheriff's Office, 201 W. Main St, Troy, weekdays 8am to 4pm, 937-440-6085. The county board also keeps envelopes at its office (1625 Troy Sidney Road, Troy) for anyone to pick up.", confirmed: false, sourceText: "whio.com, tippgazette.com" },
+      { where: "Huron County", sponsor: "Huron County Board of Developmental Disabilities", launched: "Reported December 2026", populations: "People with a developmental disability, whether driver or passenger", contact: "Huron County Board of Developmental Disabilities, Norwalk, free", confirmed: false, sourceText: "Sandusky Register" },
+      { where: "Miami Township (Clermont County)", sponsor: "Miami Township Police Department, with the Clermont County Board of Developmental Disabilities", launched: "Practice traffic stops offered as of September 2026", populations: "Drivers and passengers with developmental or communication disabilities", contact: "Envelopes at the Clermont County Board of Developmental Disabilities in Batavia. People who have signed up can ask Miami Township police to set up a practice traffic stop.", confirmed: false, sourceText: "dayton247now.com" },
     ] },
   { name: "Oklahoma", abbr: "OK", status: "local",
     summary: "The Autism Foundation of Oklahoma coordinates the program across the Oklahoma City metro area, including Edmond, Oklahoma City, Oklahoma County, Choctaw, Midwest City, Moore, Norman, and The Village.",
@@ -282,13 +292,18 @@ const STATES = [
     ] },
   { name: "Oregon", abbr: "OR", status: "none",
     summary: "No Blue Envelope or similar program has been identified in Oregon." },
-  { name: "Pennsylvania", abbr: "PA", status: "local",
-    summary: "Philadelphia Police Department launched a citywide program in September 2026. Centre County runs its own, separately-organized program under a similar name, and the Jefferson Health / Lehigh Valley Health Network model covers Lehigh, Monroe, Northampton, and Luzerne counties.",
+  { name: "Pennsylvania", abbr: "PA", status: "agency",
+    summary: "The Pennsylvania State Police started a statewide program on October 16, 2026, with the Governor's Advisory Commission on People with Disabilities. Local programs keep running too. Philadelphia Police Department launched a citywide program in September 2026. Centre County runs its own, separately-organized program under a similar name, and the Jefferson Health / Lehigh Valley Health Network model covers Lehigh, Monroe, Northampton, and Luzerne counties.",
+    legalBasis: "A State Police program, not a specific law.",
+    launched: "October 16, 2026.",
+    populations: "People with a disability that can affect communication, such as autism, intellectual disabilities, or dementia",
+    howToGet: "Free at any local State Police station. The State Police also hand them out at community events.",
     chapters: [
       { where: "Philadelphia", sponsor: "Philadelphia Police Department, announced by Mayor Cherelle Parker", launched: "September 10, 2026", populations: "Autism, sensory or cognitive challenges, hearing impairments", contact: "blueenvelopepa.org", confirmed: true, sourceText: "6abc.com" },
       { where: "Centre County", sponsor: "Centre County Crisis Intervention Team and Sheriff's Office", launched: "April 2026", populations: "Autism", contact: "Centre County Sheriff's Office", confirmed: true, sourceText: "wpsu.org" },
       { where: "Lehigh Valley (Lehigh, Monroe, Northampton, and Luzerne Counties)", sponsor: "Jefferson Health / Lehigh Valley Health Network, with local police departments", launched: "April 2024 onward", populations: "Autism spectrum disorder and communication difficulties, anxiety", contact: "Lehigh Valley Physician Group practices and partner police departments", confirmed: true, sourceText: "lvhn.org" },
       { where: "Scranton", sponsor: "Scranton Police Department", launched: "Not stated in the source", populations: "Autism", contact: "Scranton Police Department", confirmed: true, sourceText: "audacy.com" },
+      { where: "Pennsylvania Capitol Complex, Harrisburg", sponsor: "Pennsylvania Capitol Police (Department of General Services)", launched: "April 2026", populations: "Autism, dementia, anxiety, or other neurodivergent conditions", contact: "Security entrances of the Main Capitol, East Wing, or North Office Building, or Capitol Police Headquarters, 70E East Wing, Harrisburg", confirmed: true, sourceText: "pa.gov" },
     ] },
   { name: "Rhode Island", abbr: "RI", status: "law",
     summary: "Rhode Island's law mandates the program statewide.",
@@ -310,9 +325,9 @@ const STATES = [
       { where: "Nolensville", sponsor: "Nolensville Police Department, with Autism Tennessee", launched: "June 2026", populations: "Autism and other disabilities", contact: "Nolensville Police Department", confirmed: true, sourceText: "wsmv.com" },
     ] },
   { name: "Texas", abbr: "TX", status: "local",
-    summary: "Kerrville Police Department runs an active program. A proposed state law, referred to as Brylee's Law, would expand it statewide, but has not passed.",
+    summary: "Kerrville Police Department runs an active program. State Representative Pooja Sethi filed House Bill 765, known as Brylee's Law, on November 9, 2026. It would create a statewide program run by the Department of Public Safety, with officer training. It has not passed. If it passes, it would take effect September 1, 2027.",
     chapters: [
-      { where: "Kerrville", sponsor: "Kerrville Police Department (Community Backup Initiative)", launched: "2025–2026", populations: "Autism spectrum disorder, dementia, anxiety, developmental disabilities", contact: "Kerrville Police Department, free, weekdays 8am–5pm", confirmed: true, sourceText: "kerrvilletx.gov" },
+      { where: "Kerrville", sponsor: "Kerrville Police Department (Community Backup Initiative)", launched: "April 2026", populations: "Autism spectrum disorder, dementia, anxiety, developmental disabilities", contact: "Kerrville Police Department lobby, 365 Clearwater Paseo Path, Suite 400. Free, weekdays 8am to 5pm, no appointment or sign-up needed. (830) 257-8181", confirmed: true, sourceText: "kerrvilletx.gov" },
     ] },
   { name: "Utah", abbr: "UT", status: "local",
     summary: "Centerville Police Department started what is known locally as the “Big Blue Envelope Program,” which has since equipped all 19 law enforcement agencies in Davis County. The Autism Council of Utah and ARC Salt Lake help coordinate it.",
@@ -355,14 +370,14 @@ const STATES = [
 /* ---------------------------------------------------------- Federal layer */
 const FEDERAL = [
   { entity: "Supporting Blue Envelope Programs Act (H.R. 6602)", type: "Federal legislation — House",
-    status: "Introduced December 2025; in committee", detail: "Reps. Norma Torres (D-CA) and John Rutherford (R-FL)",
+    status: "Introduced December 10, 2025; in the House Judiciary Committee, no action since as of December 2026", detail: "Reps. Norma Torres (D-CA) and John Rutherford (R-FL)",
     notes: "Would authorize Department of Justice grants for Blue Envelope programs. Has not had a floor vote as of this research." },
   { entity: "Supporting Blue Envelope Programs Act (S. 4089)", type: "Federal legislation — Senate",
-    status: "Introduced March 12, 2026; referred to the Judiciary Committee", detail: "Sens. Chris Coons (D-DE) and Eric Schmitt (R-MO)",
+    status: "Introduced March 12, 2026; in the Senate Judiciary Committee, no action since as of December 2026", detail: "Sens. Chris Coons (D-DE) and Eric Schmitt (R-MO)",
     notes: "The Senate companion bill. Endorsed by the Autism Society, Autism Speaks, the Major County Sheriffs Association, the Fraternal Order of Police, Easterseals, The Arc, and NAMI, among others." },
   { entity: "FY2027 Commerce-Justice-Science Appropriations Report (House Report 119-652)", type: "Federal appropriations",
     status: "House Appropriations Committee report", detail: "",
-    notes: "Names Blue Envelope programs as an eligible use of Byrne Justice Assistance Grant funding, and directs the Department of Justice to notify grant recipients and report back to Congress." },
+    notes: "Names Blue Envelope programs as an eligible use of Byrne Justice Assistance Grant funding, and directs the Department of Justice to notify grant recipients and report back to Congress. As of December 2026, no report had been found." },
   { entity: "National Public Safety Alliance for Individuals With Disabilities", type: "National coordinator network",
     status: "Active", detail: "Operated by Online Policing Solutions, Inc.",
     notes: "Runs a chapter model across local, county, and state agencies. Describes the overall effort as decentralized — each agency implements its own version." },
@@ -614,6 +629,17 @@ export const blueEnvelopePage = {
 ${legendList}
         </ul>
 
+        <div class="callout" role="note">
+          <div>
+            <p><strong>Know a program we are missing, or see something wrong?</strong>
+               Tell us, and we will check it and update the directory. You do
+               not need to run the program.</p>
+            <p class="btn-row">
+              <a class="btn btn--secondary" href="/blue-envelope/correct/">Correct or add a Blue Envelope program</a>
+            </p>
+          </div>
+        </div>
+
         <div class="field" style="margin-block-start: var(--space-6);">
           <label for="be-search">Search by state, city, county, or agency</label>
           <input type="search" id="be-search" autocomplete="off">
@@ -656,8 +682,9 @@ ${federalList}
            legislature and bill-tracking sites, and news coverage, including
            research assisted by AI tools. A human validator has since
            phone-confirmed most of it directly with each program, with a
-           handful still being verified, and it was last checked in September
-           2026. Laws
+           handful still being verified. It was last checked in September
+           2026, and updated in December 2026 with new laws and programs
+           from official sources and news coverage. Laws
            pass, programs launch, and contact details change faster than any
            directory can track on its own.</p>
 
