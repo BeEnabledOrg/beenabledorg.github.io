@@ -51,6 +51,8 @@ const STATUS = {
               blurb: "One or more police departments, sheriffs, or counties run their own version. Coverage varies from place to place." },
   proposed: { label: "Proposed, not law yet",             cls: "proposed",
               blurb: "A bill has been introduced but has not passed." },
+  beaa:     { label: "Our program: statewide in Ohio",   cls: "beaa",
+              blurb: "Be Enabled Advocacy Alliance is taking over Ohio's statewide program from the Southern Ohio Council of Governments (SOCOG). Ohio is the only state where the program is ours. Every other program in this directory is run by others." },
   none:     { label: "No program found yet",              cls: "none",
               blurb: "Nothing turned up in this research. That is not a guarantee no program exists." },
 };
@@ -269,8 +271,8 @@ const STATES = [
     ] },
   { name: "North Dakota", abbr: "ND", status: "none",
     summary: "No Blue Envelope or similar program has been identified in North Dakota." },
-  { name: "Ohio", abbr: "OH", status: "agency",
-    summary: "Ohio's program runs through the state's county boards of developmental disabilities, and is live in 84 of the state's 88 counties. Each kit includes an envelope, a decal, a wallet card, and a brochure. The envelope design was licensed from the San Diego County Sheriff's Department. The Ohio State Highway Patrol, part of the Ohio Department of Public Safety, joined the same statewide program in 2025 — it is not a separate program, just another agency recognizing the same county-board-issued envelope. A few cities, including Solon, also run their own separate program instead of using the county board's. Be Enabled Advocacy Alliance is taking over coordination of the program statewide from the Southern Ohio Council of Governments (SOCOG) — see the waitlist on this page for updates.",
+  { name: "Ohio", abbr: "OH", status: "beaa",
+    summary: "This is Be Enabled Advocacy Alliance's program. We are taking over coordination of Ohio's Blue Envelope Program statewide from the Southern Ohio Council of Governments (SOCOG). See the waitlist on this page for updates. Ohio's program runs through the state's county boards of developmental disabilities, and is live in 84 of the state's 88 counties. Each kit includes an envelope, a decal, a wallet card, and a brochure. The envelope design was licensed from the San Diego County Sheriff's Department. The Ohio State Highway Patrol, part of the Ohio Department of Public Safety, joined the same statewide program in 2025 — it is not a separate program, just another agency recognizing the same county-board-issued envelope. A few cities, including Solon, also run their own separate program instead of using the county board's.",
     legalBasis: "State-supported, with no specific statute.",
     launched: "Introduced in 2024, statewide by 2025–2026.",
     populations: "Developmental disabilities, including autism, anxiety, dementia, physical disability, and mental health conditions",
@@ -396,9 +398,9 @@ const FEDERAL = [
   { entity: "New York State Sheriffs' Association", type: "State coordinator — New York",
     status: "Active", detail: "",
     notes: "Coordinates New York's county-by-county rollout." },
-  { entity: "Ohio Developmental Disabilities Council", type: "State coordinator — Ohio",
-    status: "Active", detail: "",
-    notes: "Coordinates distribution through Ohio's 88 county boards of developmental disabilities." },
+  { entity: "Be Enabled Advocacy Alliance", type: "State coordinator — Ohio",
+    status: "Taking over from the Southern Ohio Council of Governments (SOCOG)", detail: "",
+    notes: "Taking over coordination of Ohio's statewide program. Envelopes reach people through Ohio's county boards of developmental disabilities." },
   { entity: "Autism New Jersey", type: "State advocacy — New Jersey",
     status: "Active", detail: "",
     notes: "Publishes rollout guidance for New Jersey agencies." },
@@ -470,7 +472,7 @@ export const blueEnvelopePage = {
   url: "/blue-envelope/",
   title: "The Blue Envelope Project | Be Enabled Advocacy Alliance",
   description:
-    "Find a Blue Envelope program near you. A free envelope holds a license and papers, plus short notes that help a traffic stop go more smoothly.",
+    "Be Enabled Advocacy Alliance is taking over the Ohio Blue Envelope Program. Outside Ohio, find a program near you in our free directory of programs run by others.",
   h1: "The Blue Envelope Project",
   crumb: "Blue Envelope Project",
   trail: [],
@@ -483,11 +485,13 @@ export const blueEnvelopePage = {
           <h1>The Blue Envelope Project</h1>
           <p class="lede">A simple envelope that helps traffic stops go more
              smoothly when a driver or passenger communicates differently.</p>
+          <p>In Ohio, Be Enabled Advocacy Alliance is taking over the statewide
+             Blue Envelope Program.</p>
           <p class="btn-row">
             <a class="btn btn--primary" href="#directory">Find a program</a>
             <a class="btn btn--secondary" href="#waitlist">Join the Ohio waitlist</a>
           </p>
-          <p class="field__hint">Free directory of programs across the United States.</p>
+          <p class="field__hint">Outside Ohio? Our free directory lists programs that others run across the United States.</p>
         </div>
         <div class="hero__art cover" aria-hidden="true">
           <div>
