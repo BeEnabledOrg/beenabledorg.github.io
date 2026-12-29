@@ -147,6 +147,8 @@ has its own confirmed source, and upgraded Colorado's Jefferson County
 chapter from unconfirmed to confirmed. Check back for updates before
 treating the directory as fully final.
 
+December 29, 2026 weekly check: Batavia, IL and Auburn, CA added from their own city pages; Kansas City, MO added from news only (council ordinance Dec 17, pickup sites not named); Illinois pickup note adds participating police departments (news report of the Dec 28 Secretary of State announcement; the office's own page could not be read).
+
 December 2026 update: Illinois (Public Act 104-0492, starts January 1, 2027)
 and Pennsylvania (State Police statewide program, October 16, 2026) changed
 status; Louisiana's entry was corrected to match the enacted Act 816;
