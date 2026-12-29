@@ -80,7 +80,6 @@ const jsonld = (page) => {
       description: SITE.description,
       nonprofitStatus: "Nonprofit501c3",
       areaServed: { "@type": "State", name: "Ohio" },
-      address: { "@type": "PostalAddress", addressLocality: "Columbus", addressRegion: "OH", addressCountry: "US" },
       knowsAbout: [
         "Disability rights", "Housing access", "Healthcare access",
         "Special education", "Accessible transportation", "Disability benefits",

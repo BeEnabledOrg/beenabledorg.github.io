@@ -24,7 +24,7 @@ export const SITE = {
   name: "Be Enabled Advocacy Alliance",
   slogan: "Accessibility for all",
   description:
-    "Be Enabled Advocacy Alliance is a disability-led Ohio non-profit, based in Columbus. We work for housing, healthcare, education, transportation, and money security, and for the right of disabled people to run their own lives.",
+    "Be Enabled Advocacy Alliance is a disability-led Ohio non-profit. We work for housing, healthcare, education, transportation, and money security, and for the right of disabled people to run their own lives.",
 };
 
 /* Reusable call-to-action block. Link text is self-describing on purpose. */
@@ -355,7 +355,7 @@ ${CTA}`,
 
         <h2>Who we are</h2>
         <p>Be Enabled Advocacy Alliance is a disability-led advocacy, programming,
-           and community organization based in Columbus, Ohio. Most people use the short name BEAA, said
+           and community organization based in Ohio. Most people use the short name BEAA, said
            as "bee-ay-ay".</p>
         <p>We work to grow autonomy and agency for people who are pushed to the
            edges — and above all for disabled people. <a href="/glossary/#autonomy">Autonomy</a>
