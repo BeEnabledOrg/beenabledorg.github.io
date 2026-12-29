@@ -79,7 +79,8 @@ const jsonld = (page) => {
       slogan: SITE.slogan,
       description: SITE.description,
       nonprofitStatus: "Nonprofit501c3",
-      areaServed: { "@type": "Country", name: "United States" },
+      areaServed: { "@type": "State", name: "Ohio" },
+      address: { "@type": "PostalAddress", addressLocality: "Columbus", addressRegion: "OH", addressCountry: "US" },
       knowsAbout: [
         "Disability rights", "Housing access", "Healthcare access",
         "Special education", "Accessible transportation", "Disability benefits",

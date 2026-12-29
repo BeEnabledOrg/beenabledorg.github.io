@@ -24,7 +24,7 @@ export const SITE = {
   name: "Be Enabled Advocacy Alliance",
   slogan: "Accessibility for all",
   description:
-    "Be Enabled Advocacy Alliance is a disability-led non-profit. We work for housing, healthcare, education, transportation, and money security, and for the right of disabled people to run their own lives.",
+    "Be Enabled Advocacy Alliance is a disability-led Ohio non-profit, based in Columbus. We work for housing, healthcare, education, transportation, and money security, and for the right of disabled people to run their own lives.",
 };
 
 /* Reusable call-to-action block. Link text is self-describing on purpose. */
@@ -245,17 +245,17 @@ export const PAGES = [
   {
     file: "index.html",
     url: "/",
-    title: "Be Enabled Advocacy Alliance — Disability-Led Advocacy",
+    title: "Be Enabled Advocacy Alliance — Disability-Led Advocacy in Ohio",
     description:
-      "A disability-led non-profit working for housing, healthcare, education, transportation, and money security, so disabled people can run their own lives.",
-    h1: "Advocacy led by disabled people",
+      "A disability-led Ohio non-profit working for housing, healthcare, education, transportation, and money security, so disabled people can run their own lives.",
+    h1: "Advocacy led by disabled people in Ohio",
     body: `
     <section class="hero">
       <div class="wrap hero__inner">
         <div class="stack">
-          <h1>Advocacy led by disabled people</h1>
+          <h1>Advocacy led by disabled people in Ohio</h1>
           <p class="lede">We work for housing, healthcare, school, transport, and
-             money security — and for your right to run your own life.</p>
+             money security, and for your right to run your own life.</p>
           <p class="btn-row">
             <a class="btn btn--primary" href="/what-we-do/">See the five things we work on</a>
             <a class="btn btn--secondary" href="/about/">About Be Enabled Advocacy Alliance</a>
@@ -268,7 +268,7 @@ export const PAGES = [
       <div class="wrap wrap--narrow">
         <div class="in-short">
           <h2>In short</h2>
-          <p>Be Enabled Advocacy Alliance is a non-profit run by disabled people.</p>
+          <p>Be Enabled Advocacy Alliance is an Ohio non-profit run by disabled people.</p>
           <p>We work on five things every person needs: a home, healthcare,
              school, a way to get around, and enough money to live on.</p>
           <p>We also work on the everyday technology that makes those five things
@@ -335,7 +335,7 @@ ${CTA}`,
     url: "/about/",
     title: "About Us | Be Enabled Advocacy Alliance",
     description:
-      "Be Enabled Advocacy Alliance is a disability-led non-profit. Learn what disability-led means, how we work, and why we join five areas of life together.",
+      "Be Enabled Advocacy Alliance is a disability-led Ohio non-profit. Learn what disability-led means, how we work, and why we join five areas of life together.",
     h1: "About Be Enabled Advocacy Alliance",
     crumb: "About",
     trail: [],
@@ -346,7 +346,7 @@ ${CTA}`,
 
         <div class="in-short">
           <h2>In short</h2>
-          <p>We are a non-profit led by disabled people.</p>
+          <p>We are an Ohio non-profit led by disabled people.</p>
           <p>We do three kinds of work: advocacy, programs, and community building.</p>
           <p>We work on five parts of life at once, because they hold each other up.</p>
           <p>We want disabled people to have both the basics of a good life and the
@@ -355,7 +355,7 @@ ${CTA}`,
 
         <h2>Who we are</h2>
         <p>Be Enabled Advocacy Alliance is a disability-led advocacy, programming,
-           and community organization. Most people use the short name BEAA, said
+           and community organization based in Columbus, Ohio. Most people use the short name BEAA, said
            as "bee-ay-ay".</p>
         <p>We work to grow autonomy and agency for people who are pushed to the
            edges — and above all for disabled people. <a href="/glossary/#autonomy">Autonomy</a>
@@ -394,7 +394,7 @@ ${CTA}`,
         <p><a href="/what-we-do/">Read about the five areas we work on</a></p>
 
         <h2>Our legal status</h2>
-        <p>Be Enabled Advocacy Alliance is a non-profit organization under section
+        <p>Be Enabled Advocacy Alliance is an Ohio non-profit organization under section
            <a href="/glossary/#sec-501c3">501(c)(3)</a> of the United States tax code.
            Gifts to us may be tax deductible.</p>
         <!-- TODO(content): EIN, year founded, mailing address, board and staff
