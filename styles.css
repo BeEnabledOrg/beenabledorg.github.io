@@ -1409,6 +1409,7 @@ legend { font-family: var(--font-head); font-weight: 700; padding-inline: var(--
 .status-badge--agency   { background-color: var(--surface-invert); color: var(--text-invert); }
 .status-badge--local    { background-color: var(--surface-sunken); color: var(--text); border-color: var(--border-strong); }
 .status-badge--proposed { background-color: var(--surface-raised); color: var(--text-muted); border-style: dashed; border-color: var(--border); }
+.status-badge--beaa     { background-color: var(--surface);        color: var(--text); border-color: var(--brand); }
 .status-badge--none     { background-color: var(--surface);        color: var(--text-muted); border-style: dashed; border-color: var(--border-subtle); }
 
 @media (max-width: 480px) {

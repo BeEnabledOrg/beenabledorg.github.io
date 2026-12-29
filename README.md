@@ -1,7 +1,7 @@
 # beenabled.org
 
 The website for **Be Enabled Advocacy Alliance (BEAA)**, a disability-led
-501(c)(3) non-profit.
+Ohio 501(c)(3) non-profit.
 
 Plain static HTML, CSS, and JavaScript. No framework, no build step, no runtime
 dependencies. GitHub Pages serves these files exactly as they sit in the repo.
